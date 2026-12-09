@@ -39,6 +39,7 @@ const answers = [
 export default function HomeScreen() {
   const [answer, setAnswer] = useState('ПИТАЙ, Я СЛУХАЮ');
   const shakeAnimation = useRef(new Animated.Value(0)).current;
+  const answerOpacity = useRef(new Animated.Value(1)).current;
   const lastShake = useRef(0);
   const lastAnswerTime = useRef(0);
 
@@ -50,6 +51,7 @@ if (now - lastAnswerTime.current < 500) {
 }
 
 lastAnswerTime.current = now;
+answerOpacity.setValue(0);
     Animated.sequence([
       Animated.timing(shakeAnimation, {
         toValue: -1,
@@ -81,7 +83,15 @@ lastAnswerTime.current = now;
         duration: 100,
         useNativeDriver: true,
       }),
-    ]).start();
+        ]).start(() => {
+      setAnswer(randomAnswer);
+
+      Animated.timing(answerOpacity, {
+        toValue: 1,
+        duration: 450,
+        useNativeDriver: true,
+      }).start();
+    });
 
     let randomAnswer = answers[
       Math.floor(Math.random() * answers.length)
@@ -92,8 +102,6 @@ lastAnswerTime.current = now;
         Math.floor(Math.random() * answers.length)
       ];
     }
-
-    setAnswer(randomAnswer);
   }; useEffect(() => {
   if (Platform.OS === 'web') {
     return;
@@ -154,7 +162,14 @@ lastAnswerTime.current = now;
 
             <View style={styles.triangle}>
               <View style={styles.innerTriangle}>
-                <Text style={styles.answer}>{answer}</Text>
+                <Animated.Text
+              style={[
+              styles.answer,
+              { opacity: answerOpacity },
+               ]}
+>
+           {answer}
+           </Animated.Text>
               </View>
             </View>
           </Animated.View>
