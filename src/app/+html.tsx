@@ -8,10 +8,10 @@ export default function Root({ children }: { children: React.ReactNode }) {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-      </head>
+    </head>
       <body>
         <ScrollViewStyleReset />
-        {children}
+        <div id="root">{children}</div>
       </body>
     </html>
   );
